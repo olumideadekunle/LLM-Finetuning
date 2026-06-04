@@ -3,4 +3,7 @@ datasets
 torch
 accelerate
 peft
+evaluate
+rouge-score
 tqdm
+scikit-learn
