@@ -112,6 +112,8 @@ prompts = [
     "### Instruction:\nWhat is a neural network?\n\n### Response:\n",
 ]
 
+import pandas as pd
+rows = []
 print("\nSample Generations:")
 for prompt in prompts:
     inputs = tokenizer(prompt, return_tensors="pt")
@@ -125,3 +127,10 @@ for prompt in prompts:
         )
     response = tokenizer.decode(output[0], skip_special_tokens=True)
     print(f"\n{response}\n{'-'*60}")
+    instruction = prompt.split("### Instruction:\n")[1].split("\n\n")[0]
+    generated   = response.split("### Response:\n")[-1].strip()
+    rows.append({"Instruction": instruction, "GeneratedResponse": generated})
+
+os.makedirs(OUTPUT_DIR, exist_ok=True)
+pd.DataFrame(rows).to_csv(f"{OUTPUT_DIR}/output.csv", index=False)
+print(f"Generations saved to {OUTPUT_DIR}/output.csv")

@@ -118,3 +118,8 @@ sample_text = (
 result = summarizer(PREFIX + sample_text, max_length=60, min_length=20, do_sample=False)
 print(f"\nOriginal:\n{sample_text}")
 print(f"\nSummary:\n{result[0]['summary_text']}")
+
+import pandas as pd
+os.makedirs(OUTPUT_DIR, exist_ok=True)
+pd.DataFrame([{"OriginalText": sample_text, "Summary": result[0]['summary_text']}]).to_csv(f"{OUTPUT_DIR}/output.csv", index=False)
+print(f"Summary saved to {OUTPUT_DIR}/output.csv")

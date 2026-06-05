@@ -90,6 +90,12 @@ samples = [
     "Terrible film. Complete waste of time.",
 ]
 print("\nSample Predictions:")
+rows = []
 for text, result in zip(samples, classifier(samples)):
     label = "Positive" if result["label"] == "LABEL_1" else "Negative"
     print(f"  '{text[:60]}...' → {label} ({result['score']:.2f})")
+    rows.append({"Text": text, "PredictedLabel": label, "Confidence": round(result["score"], 4)})
+
+import pandas as pd
+pd.DataFrame(rows).to_csv("outputs/bert-sentiment/output.csv", index=False)
+print("Predictions saved to outputs/bert-sentiment/output.csv")
