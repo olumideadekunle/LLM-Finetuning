@@ -1,0 +1,4 @@
+Model,Script,Status,TrainingTime,OutputCSV
+BERT Sentiment,finetune_bert_sentiment.py,Success,842s,outputs/bert-sentiment/output.csv
+GPT-2 Instruction,finetune_gpt2_generation.py,Success,374s,outputs/gpt2-instruction/output.csv
+T5 Summarization,finetune_t5_summarization.py,Success,1203s,outputs/t5-summarization/output.csv
